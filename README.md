@@ -3,7 +3,11 @@
 Plantilla no oficial de [Quarto](https://quarto.org/) para preparar un artículo para la [Revista Argentina de Ciencias del Comportamiento](https://revistas.unc.edu.ar/index.php/racc/). 
 
 
-[Requisitos e instalación](#requisitos-e-instalación) - [Crear un artículo](#crear-un-artículo) - [Usar un proyecto existente](#usar-un-proyecto-existente) - [Adaptar el manuscrito](#adaptar-el-manuscrito) - [Revisar el envío](#revisar-el-envío)
+- [Requisitos e instalación](#requisitos-e-instalación)
+- [Crear un artículo](#crear-un-artículo)
+- [Usar un proyecto existente](#usar-un-proyecto-existente)
+- [Adaptar el manuscrito](#adaptar-el-manuscrito)
+- [Revisar el envío](#revisar-el-envío)
 
 ## Requisitos e instalación
 
