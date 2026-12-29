@@ -7,6 +7,8 @@ authors:
     given-names: Jesica
     orcid: "https://orcid.org/0000-0003-3062-4036"
 version: "1.0.0"
+date-released: "2026-12-29"
+doi: "10.5281/zenodo.25769281"
 license: MIT
 repository-code: "https://github.com/JFormoso/quarto-racc"
 url: "https://github.com/JFormoso/quarto-racc"
@@ -25,7 +27,6 @@ keywords:
   - RACC
   - psicología
   - ciencias del comportamiento
-  - publicación científica
-  - plantillas para manuscritos
+  - plantillas para manuscritos de quarto
   - quarto journal template
-  - ciencia abierta
+  
