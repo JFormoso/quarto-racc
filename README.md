@@ -275,10 +275,14 @@ Mantené los archivos con datos personales fuera de los repositorios públicos, 
 
 ## Contribuir
 
-Si detectás un problema o tenpes una sugerencia para mejorar este template, [abrí un issue](https://github.com/JFormoso/quarto-racc/issues) con la versión de Quarto (`quarto --version`), el sistema operativo y un ejemplo mínimo sin datos personales.
+Si detectás un problema o tenés una sugerencia para mejorar este template, [abrí un issue](https://github.com/JFormoso/quarto-racc/issues) con la versión de Quarto (`quarto --version`), el sistema operativo y un ejemplo mínimo sin datos personales.
 
 Para probar cambios en la extensión, ejecutá `python3 .github/test_render.py` desde la raíz del repositorio. Las pruebas usan Python 3 estándar, Quarto, R, `rmarkdown`, `knitr`, `magick` y `openxlsx`. GitHub Actions las ejecuta con la versión mínima de Quarto y la versión estable más reciente.
 
 ## Licencias
 
-El código se distribuye bajo la [licencia MIT](LICENSE). El [estilo APA 7](https://www.zotero.org/styles/apa), de Brenton M. Wiernik y Andrew Dunning, conserva su licencia [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+El código se distribuye bajo la [licencia MIT](LICENSE). Podés citar este template como:
+
+Formoso, J. (2026). quarto-racc: Plantilla de Quarto para la Revista Argentina de Ciencias del Comportamiento (Versión 1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25769280
+
+El [estilo APA 7](https://www.zotero.org/styles/apa), de Brenton M. Wiernik y Andrew Dunning, conserva su licencia [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
