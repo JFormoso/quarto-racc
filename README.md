@@ -283,6 +283,6 @@ Para probar cambios en la extensión, ejecutá `python3 .github/test_render.py` 
 
 El código se distribuye bajo la [licencia MIT](LICENSE). Podés citar este template como:
 
-Formoso, J. (2026). quarto-racc: Plantilla de Quarto para la Revista Argentina de Ciencias del Comportamiento (Versión 1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25769280
+Formoso, J. (2026). *Plantilla de Quarto para la Revista Argentina de Ciencias del Comportamiento* (Versión 1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25769281
 
 El [estilo APA 7](https://www.zotero.org/styles/apa), de Brenton M. Wiernik y Andrew Dunning, conserva su licencia [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
