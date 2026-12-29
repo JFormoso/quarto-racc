@@ -1,8 +1,7 @@
 # Copyright (c) 2026 Jesica Formoso
 cff-version: 1.2.0
 type: software
-title: "quarto-racc — Plantilla de Quarto para la Revista Argentina de Ciencias del Comportamiento"
-message: "Si usás esta plantilla para preparar un artículo, citá la versión que utilizaste."
+title: "Plantilla de Quarto para la Revista Argentina de Ciencias del Comportamiento"
 authors:
   - family-names: Formoso
     given-names: Jesica
@@ -15,10 +14,11 @@ abstract: >-
   quarto-racc es una plantilla no oficial de Quarto para preparar artículos
   según las normas de la Revista Argentina de Ciencias del Comportamiento
   (RACC). Genera el manuscrito anonimizado, la carátula y la lista de
-  personas sugeridas para la revisión en tres archivos de Word independientes. Incluye citas y referencias en estilo APA 7,
-  ejemplos de análisis reproducibles en R y modelos de declaraciones
-  de ciencia abierta. También permite generar una versión HTML del
-  manuscrito y exportar las figuras en TIFF y las tablas en Excel.
+  personas sugeridas para la revisión en tres archivos de Word independientes. 
+  Incluye citas y referencias en estilo APA 7, ejemplos de análisis reproducibles en R 
+  y modelos de declaraciones de ciencia abierta. 
+  También permite generar una versión HTML del manuscrito y exportar las figuras en 
+  formato TIFF y las tablas en Excel.
 keywords:
   - Quarto
   - R
@@ -27,6 +27,5 @@ keywords:
   - ciencias del comportamiento
   - publicación científica
   - plantillas para manuscritos
-  - APA 7
-  - investigación reproducible
+  - quarto journal template
   - ciencia abierta
