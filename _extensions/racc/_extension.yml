@@ -1,6 +1,6 @@
 title: RACC - Revista Argentina de Ciencias del Comportamiento
 author: Jesica Formoso
-version: 0.6.0
+version: 1.0.0
 quarto-required: ">=1.4.556"
 contributes:
   formats:
