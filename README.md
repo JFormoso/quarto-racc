@@ -1,4 +1,9 @@
-# Quarto para la Revista Argentina de Ciencias del Comportamiento (RACC)
+# Quarto journal template para la Revista Argentina de Ciencias del Comportamiento (RACC)
+
+[![DOI](https://zenodo.org/badge/github/1517176196.svg)](https://doi.org/10.5281/zenodo.25769280)
+[![Licencia MIT](https://img.shields.io/github/license/JFormoso/quarto-racc?label=licencia)](https://github.com/JFormoso/quarto-racc/blob/main/LICENSE)
+[![Pruebas de renderizado](https://github.com/JFormoso/quarto-racc/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/JFormoso/quarto-racc/actions/workflows/tests.yml)
+
 
 Plantilla no oficial de [Quarto](https://quarto.org/) para preparar un artículo para la [Revista Argentina de Ciencias del Comportamiento](https://revistas.unc.edu.ar/index.php/racc/). 
 
