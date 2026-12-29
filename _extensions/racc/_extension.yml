@@ -1,0 +1,32 @@
+title: RACC - Revista Argentina de Ciencias del Comportamiento
+author: Jesica Formoso
+version: 0.6.0
+quarto-required: ">=1.4.556"
+contributes:
+  formats:
+    common:
+      lang: es
+      csl: apa.csl
+      # El filtro ejecuta citeproc una sola vez para revisar el resultado.
+      citeproc: false
+      link-citations: false
+      filters:
+        - path: racc.lua
+          at: post-render
+      fig-cap-location: top
+      tbl-cap-location: top
+      number-sections: false
+      toc: false
+      execute:
+        echo: false
+        warning: false
+        message: false
+    docx:
+      fig-dpi: 1200
+      reference-doc: racc-reference.docx
+    html:
+      fig-dpi: 300
+      embed-resources: true
+      format-links: false
+      code-tools: false
+      css: racc.css

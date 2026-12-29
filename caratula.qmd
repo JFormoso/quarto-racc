@@ -1,0 +1,45 @@
+---
+# El título se modifica en el archivo _quarto.yml. 
+# Agregá una entrada por autor/a.
+# Agregá un elemento por institución en affiliations. 
+author:
+  - name: Nombre Apellido
+    orcid: "0000-0000-0000-0000"
+    email: autor1@example.org
+    corresponding: true # Autor/a de correspondencia
+    affiliations:
+      - ref: conicet
+      - ref: ejemplo1
+  - name: Nombre Apellido
+    orcid: "0000-0000-0000-0000"
+    email: autor2@example.org
+    affiliations:
+      - ref: conicet # id de la afiliación correspondiente
+      - ref: ejemplo2
+
+# Crea las afiliaciones aquí. No te olvides de asignarles un id.   
+# Borrá los campos que no correspondan. 
+affiliations:
+  - id: ejemplo1
+    name: Universidad de Ejemplo1 
+    department: Facultad, Departamento
+    city: Ciudad
+    country: País
+  - id: ejemplo2
+    name: Instituto de ejemplo2 
+    department: Laboratorio
+    city: Ciudad
+    country: País
+  - id: conicet
+    name: Conicet Consejo Nacional de Investigaciones Científicas y Técnicas 
+    country: País
+
+# Eliminá los campos opcionales que no correspondan.
+financiamiento: |
+  Este trabajo recibió apoyo de [organismo] mediante el subsidio [código].
+agradecimientos: |
+  Agradecemos a [nombre] por [contribución].
+racc:
+  documento: caratula
+format: racc-docx
+---

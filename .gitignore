@@ -1,0 +1,30 @@
+# Resultados de Quarto. El Word de referencia forma parte de la extensión.
+*.docx
+!_extensions/racc/racc-reference.docx
+*.html
+*_files/
+*_cache/
+.quarto/
+_freeze/
+*.quarto_ipynb
+*.knit.md
+
+# Estado local de R, RStudio y Python
+.Rhistory
+.Rproj.user/
+.RData
+.Ruserdata
+.Renviron
+__pycache__/
+
+# Archivos locales del sistema
+.DS_Store
+__MACOSX/
+._*
+
+/.quarto/
+**/*.quarto_ipynb
+
+# Copias para la editorial
+/figuras/tiff/
+/tablas/excel/

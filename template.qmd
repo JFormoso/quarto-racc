@@ -1,0 +1,287 @@
+---
+# Editá los títulos y el idioma en el archivo _quarto.yml. 
+# Los/as autores/as y sus datos se completan en el archivo caratula.qmd.
+# Al renderizar los archivos, las figuras y tablas se pasan al final del documento, después de la sección de referencias, siguiendo las normas para autores/as de la revista. 
+abstract: |
+  Escribí aquí el resumen en español con un máximo de 150 palabras. 
+keywords: [palabra clave 1, palabra clave 2, palabra clave 3, palabra clave 4]
+abstract-en: |
+  Write your abstract in English here, using a maximum of 150 words.
+keywords-en: [keyword 1, keyword 2, keyword 3, keyword 4]
+racc:
+  documento: manuscrito
+  # Al generar el Word, guardá copias editoriales de imágenes y tablas. Usá false para desactivarlas.
+  exportar-tiff: true
+  exportar-excel: true
+  tipo: empirico  # empirico, teorico o metodologico
+bibliography: references.bib
+format: racc-docx
+---
+
+<!-- Para una revisión, describí la búsqueda y la selección de estudios.
+Para un aporte metodológico, podés reemplazar Método y Resultados por la
+descripción de la técnica, un ejemplo reproducible y sus limitaciones.
+Los encabezados con {.racc} se traducen al cambiar el lenguaje en _quarto.yml. 
+Recordá quitar los ejemplos antes del envío. -->
+
+# Introducción {.racc}
+
+@list2017 comparan modelos de comprensión de textos múltiples. Una pregunta
+que surge al estudiar la lectura de varias fuentes es si dedicar más tiempo
+a leerlas se asocia con una mayor cantidad de respuestas correctas.
+
+
+# Método {.racc}
+
+## Diseño y procedimiento {.racc}
+
+El ejemplo ilustra un diseño asociativo [@ato2013]. Se simularon doce
+observaciones. Cada una representa el tiempo dedicado a leer dos textos
+y el número de aciertos en diez preguntas de comprensión.
+
+<!-- Para un estudio con participantes, detallá la muestra, los instrumentos
+y el procedimiento. Si hubo prerregistro, incluí el enlace que corresponda. -->
+
+## Análisis de datos {.racc}
+
+Calculamos la media y el desvío estándar de cada variable y estimamos la
+correlación de Pearson entre ambas.
+
+## Aspectos éticos {.racc}
+
+Se utilizaron exclusivamente datos simulados. No participaron personas.
+
+<!-- Reemplazá esta declaración por los resguardos éticos de tu estudio. -->
+
+# Resultados {.racc}
+
+```{r}
+#| label: datos-lectura
+#| include: false
+
+# Datos simulados. 
+datos <- data.frame(
+  minutos = c(5, 6, 6, 7, 8, 8, 9, 10, 10, 11, 12, 13),
+  aciertos = c(4, 7, 3, 5, 6, 8, 5, 6, 9, 8, 7, 9)
+)
+r <- cor(datos$minutos, datos$aciertos)
+r_apa <- sub("^(-?)0[.]", "\\1.", sprintf("%.2f", r))
+```
+
+
+<!-- Para incluir tablas y figuras generadas mediante código de R, utilizá la opción label para asignarles un identificador único con el prefijo tbl- o fig-, respectivamente.
+Las opciones tbl-cap y fig-cap permiten especificar sus títulos. Para referenciarlas en el texto, anteponé el símbolo @ al identificador. Quarto se encarga automáticamente de su numeración. -->
+
+La @tbl-descriptivos resume las dos variables. El tiempo medio de lectura
+fue de `r sprintf("%.2f", mean(datos$minutos))` minutos.
+
+```{r}
+#| label: tbl-descriptivos
+#| tbl-cap: "Tiempo de lectura y aciertos en la prueba de comprensión"
+
+resumen <- data.frame(
+  Variable = c("Tiempo de lectura (minutos)", "Aciertos (de 10)"),
+  M = vapply(datos, mean, numeric(1)),
+  DE = vapply(datos, sd, numeric(1))
+)
+knitr::kable(resumen, format = "pipe", digits = 2, row.names = FALSE,
+             col.names = c("Variable", "*M*", "*DE*"), align = "lrr")
+```
+
+::: {custom-style="RACC Nota"}
+*Nota.* *N* = `r nrow(datos)`. *M* = media. *DE* = desvío estándar.
+:::
+
+La @fig-lectura muestra una asociación positiva entre el tiempo de lectura
+y la cantidad de aciertos, *r*(`r nrow(datos) - 2`) = `r r_apa`.
+
+```{r}
+#| label: fig-lectura
+#| fig-cap: "Relación entre tiempo de lectura y aciertos"
+#| fig-alt: "Doce puntos con tendencia ascendente entre cinco y trece minutos de lectura."
+#| fig-width: 5.2
+#| fig-height: 3.2
+
+par(mar = c(4, 4, 0.7, 0.7), mgp = c(2.4, 0.7, 0), las = 1, bty = "l")
+plot(datos$minutos, datos$aciertos, pch = 16,
+     xlab = "Tiempo de lectura (minutos)", ylab = "Aciertos (de 10)",
+     ylim = c(0, 10), xlim = c(4, 14))
+```
+
+::: {custom-style="RACC Nota"}
+*Nota.* Cada punto representa una observación simulada.
+:::
+
+
+<!-- También podés incluir tablas escritas directamente en Markdown e imágenes creadas por fuera de este documento, sin necesidad de utilizar código de R. -->
+
+<!-- Para crear una tabla en Markdown, separá las columnas con barras verticales (|). Los dos puntos (:) en la segunda fila permiten definir la alineación del contenido de cada columna.
+Debajo de la tabla, incluí el título y un identificador con el prefijo tbl- para poder referenciarla en el texto. -->
+
+La @tbl-observaciones presenta los tiempos de lectura y la cantidad
+de aciertos correspondientes a cada una de las observaciones simuladas.
+
+| Observación | Tiempo de lectura (minutos) | Aciertos |
+|:-----------:|----------------------------:|---------:|
+| 1           | 5                           | 4        |
+| 2           | 6                           | 7        |
+| 3           | 6                           | 3        |
+| 4           | 7                           | 5        |
+| 5           | 8                           | 6        |
+| 6           | 8                           | 8        |
+| 7           | 9                           | 5        |
+| 8           | 10                          | 6        |
+| 9           | 10                          | 9        |
+| 10          | 11                          | 8        |
+| 11          | 12                          | 7        |
+| 12          | 13                          | 9        |
+
+: Datos individuales de tiempo de lectura y comprensión de textos {#tbl-observaciones}
+
+::: {custom-style="RACC Nota"}
+*Nota.* Los datos son simulados. El número máximo de aciertos posibles es 10.
+:::
+
+<!-- Para incluir una imagen creada por fuera de este documento, guardala en la carpeta figuras. Entre corchetes escribí el título de la figura y entre paréntesis indicá la ruta relativa al archivo.
+Entre llaves, incluí un identificador con el prefijo fig-, el ancho de la imagen y una descripción alternativa para mejorar su accesibilidad. -->
+
+La @fig-procedimiento presenta un esquema de las etapas del procedimiento de evaluación.
+
+![Esquema del procedimiento de evaluación de la comprensión de textos](figuras/procedimiento.png){#fig-procedimiento width=90% fig-alt="El procedimiento comprende tres etapas sucesivas: lectura del primer texto, lectura del segundo texto y resolución de diez preguntas de comprensión."}
+
+::: {custom-style="RACC Nota"}
+*Nota.* El tiempo de lectura corresponde al tiempo total dedicado a la lectura de ambos textos.
+:::
+
+
+
+
+# Discusión {.racc}
+
+La relación observada en estos datos simulados permite ilustrar el análisis.
+Para evaluar si disponer de más tiempo mejora la comprensión, se podría
+asignar al azar a los participantes a distintas condiciones de tiempo.
+
+# Conflicto de intereses {.racc}
+
+Los autores declaran no tener conflictos de intereses.
+
+# Referencias {.racc}
+
+<!-- Conservá el bloque #refs. Quarto completa la bibliografía. -->
+
+::: {#refs}
+:::
+
+<!-- Declaraciones de ciencia abierta. Guía para Autores/as de la RACC,
+secciones 8 a 10, pp. 4 a 6. Cada sección tiene un párrafo de ejemplo
+visible y cinco modelos comentados. Para usar un modelo, copiá solo su
+texto en lugar del párrafo visible y completá los campos entre corchetes.
+Podés elegir una opción diferente para cada sección.
+
+Si hay restricciones éticas o legales, explicalas en la declaración
+correspondiente e informalas al enviar el artículo. Revisá que los enlaces
+y los archivos no revelen la autoría. Los modelos de acceso por solicitud
+están adaptados para la revisión anónima. -->
+
+# Disponibilidad de datos {.racc}
+
+Todo el conjunto de datos que apoya los resultados de este estudio
+fue publicado en el propio artículo.
+
+<!--
+Cuando los datos están en el propio artículo, utilizar el siguiente texto:
+Todo el conjunto de datos que apoya los resultados de este estudio
+fue publicado en el propio artículo.
+
+Cuando se comparten los datos como información suplementaria: 
+Todo el conjunto de datos que apoya los resultados de este estudio
+fue publicado junto con el artículo, en el componente suplementario
+“Conjunto de datos”.
+
+Cuando se comparten los datos con el link a un repositorio en el que se encuentran almacenados:
+Todo el conjunto de datos que apoya los resultados de este estudio
+fue publicado en el [nombre del repositorio] y puede ser accedido en
+[URL o DOI].
+
+Por solicitud a la persona de contacto:
+Todo el conjunto de datos que apoya los resultados de este estudio
+está disponible mediante solicitud a la persona de contacto del artículo.
+El conjunto de datos no está públicamente disponible debido a
+[motivo de la restricción].
+
+Por solicitud a una organización:
+Todo el conjunto de datos que apoya los resultados de este estudio
+está disponible mediante solicitud a [nombre de la organización].
+El conjunto de datos no está públicamente disponible debido a
+[motivo de la restricción].
+-->
+
+# Disponibilidad de métodos analíticos {.racc}
+
+Todo el conjunto de métodos analíticos que apoya los resultados de este estudio
+fue publicado en el [nombre del repositorio] y puede ser accedido en
+[URL o DOI].
+
+
+<!--
+En el propio artículo:
+Todo el conjunto de métodos analíticos que apoya los resultados de este estudio
+fue publicado en el propio artículo.
+
+Como información suplementaria:
+Todo el conjunto de métodos analíticos que apoya los resultados de este estudio
+fue publicado junto con el artículo, en el componente suplementario
+“Análisis de datos”.
+
+En un repositorio:
+Todo el conjunto de métodos analíticos que apoya los resultados de este estudio
+fue publicado en el [nombre del repositorio] y puede ser accedido en
+[URL o DOI].
+
+Por solicitud a la persona de contacto:
+Todo el conjunto de métodos analíticos que apoya los resultados de este estudio
+está disponible mediante solicitud a la persona de contacto del artículo.
+El conjunto de métodos analíticos no está públicamente disponible debido a
+[motivo de la restricción].
+
+Por solicitud a una organización:
+Todo el conjunto de métodos analíticos que apoya los resultados de este estudio
+está disponible mediante solicitud a [nombre de la organización].
+El conjunto de métodos analíticos no está públicamente disponible debido a
+[motivo de la restricción].
+-->
+
+# Disponibilidad de materiales {.racc}
+
+Todo el conjunto de materiales que apoya los resultados de este estudio
+fue publicado en el [nombre del repositorio] y se puede acceder en
+[URL o DOI].
+
+<!--
+En el propio artículo:
+Todo el conjunto de materiales que apoya los resultados de este estudio
+fue publicado en el propio artículo.
+
+Como suplemento:
+Todo el conjunto de materiales que apoya los resultados de este estudio
+fue publicado junto con el artículo, en el componente suplementario
+“Materiales de investigación”.
+
+En un repositorio:
+Todo el conjunto de materiales que apoya los resultados de este estudio
+fue publicado en el [nombre del repositorio] y se puede acceder en
+[URL o DOI].
+
+Por solicitud a la persona de contacto:
+Todo el conjunto de materiales que apoya los resultados de este estudio
+está disponible mediante solicitud a la persona de contacto del artículo.
+El conjunto de materiales no está públicamente disponible debido a
+[motivo de la restricción].
+
+Por solicitud a una organización:
+Todo el conjunto de materiales que apoya los resultados de este estudio
+está disponible mediante solicitud a [nombre de la organización].
+El conjunto de materiales no está públicamente disponible debido a
+[motivo de la restricción].
+-->

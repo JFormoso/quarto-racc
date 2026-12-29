@@ -1,0 +1,10 @@
+project:
+  render:
+    - "*.qmd"
+
+# Idioma del cuerpo y de los rótulos automáticos (ejemplo, subtítulos Introducción, Discusión, etc).
+# Opciones: es (español), en (inglés) o pt (portugués).
+lang: es
+# Los dos títulos se comparten con la carátula.
+title: "Tiempo de lectura y comprensión de textos múltiples"
+title-en: "Reading time and multiple-text comprehension"

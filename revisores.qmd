@@ -1,0 +1,16 @@
+---
+# Este archivo es obligatorio. La revista requiere que se presente un documento con al menos 5 (cinco) potenciales revisores/as que no posean conflictos de interés con ninguno/a de los/as autores/as.
+racc:
+  documento: revisores
+format:
+  racc-docx:
+    output-file: revisores-sugeridos.docx
+---
+
+| N.º | Nombre y apellido | Institución y país | Correo electrónico |
+|:---:|:------------------|:-------------------|:-------------------|
+| 1   |                   |                    |                    |
+| 2   |                   |                    |                    |
+| 3   |                   |                    |                    |
+| 4   |                   |                    |                    |
+| 5   |                   |                    |                    |
